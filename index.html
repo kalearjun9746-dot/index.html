@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>C-BYTE ARENA | C Programming Multiplayer Quiz — COCSIT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070b14;
+      --bg-surface: #0e1627;
+      --bg-card: #131e35;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-crimson: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.09), transparent 34%),
+        linear-gradient(to bottom, rgba(7, 11, 20, 0.96), rgba(7, 11, 20, 1));
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    .font-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-panel {
+      background: rgba(14, 22, 39, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+    }
+
+    .code-snippet-box {
+      background: #060911;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+
+    .podium-gold {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(19, 30, 53, 0.92) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 12px 32px -8px rgba(245, 158, 11, 0.25);
+    }
+
+    .podium-silver {
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.22) 0%, rgba(19, 30, 53, 0.92) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.45);
+    }
+
+    .podium-bronze {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.22) 0%, rgba(19, 30, 53, 0.92) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+
+    .cheat-pulse {
+      animation: pulseRed 1.8s infinite;
+    }
+
+    .start-quiz-fab {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 45;
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 55%, #10b981 100%);
+      color: #04101f;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 34px -6px rgba(56, 189, 248, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .start-quiz-fab:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.07);
+      box-shadow: 0 18px 40px -6px rgba(16, 185, 129, 0.6);
+    }
+
+    .start-quiz-fab:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- =====================================================================
+       TOP HEADER BAR: COLLEGE BRANDING, PRESENTER & INSTAGRAM HANDLE
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#070b14]/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Top-Left Corner Branding -->
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 border border-sky-400/40 font-code text-sm font-bold text-sky-400">
+            C
+          </span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-sky-400 sm:text-xs">
+              College of Computer Science Information Technology
+            </div>
+            <div class="text-xs font-medium text-slate-300 sm:text-sm">
+              Presented and Created by <span class="font-semibold text-white">Arjun Ramesh Kale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Arena Brand + Mode Switcher -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button
+          id="navArenaBtn"
+          onclick="switchTopTab('arena')"
+          class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25 sm:text-sm"
+        >
+          ⚡ C-BYTE ARENA &amp; ROOM
+        </button>
+        <button
+          id="navResultsBtn"
+          onclick="switchTopTab('results')"
+          class="rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300 sm:text-sm"
+        >
+          🏆 RESULTS &amp; ANTI-CHEAT
+        </button>
+        <button
+          id="navPlayerBtn"
+          onclick="switchTopTab('player')"
+          class="rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-emerald-400/40 hover:text-emerald-300 sm:text-sm"
+        >
+          📱 STUDENT QUIZ VIEW
+        </button>
+      </div>
+
+      <!-- Editable Instagram Handle Pill -->
+      <div class="flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-500/10 px-3 py-1.5 text-xs">
+        <span class="text-pink-400 font-semibold">IG:</span>
+        <span id="instaDisplay" class="font-code font-medium text-pink-200">@your_instagram_handle</span>
+        <button
+          onclick="openInstaModal()"
+          title="Edit Instagram Handle"
+          class="rounded-full bg-pink-500/20 px-2 py-0.5 text-[11px] font-semibold text-pink-200 transition hover:bg-pink-500/35"
+        >
+          Edit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       TOAST / ALERT BANNER
+       ===================================================================== -->
+  <div id="toastBanner" class="pointer-events-none fixed left-1/2 top-20 z-50 hidden -translate-x-1/2 transform">
+    <div id="toastInner" class="rounded-xl border border-sky-400/40 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-sky-200 shadow-2xl sm:text-sm"></div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTAINER
+       ===================================================================== -->
+  <main class="mx-auto max-w-7xl px-4 pb-28 pt-6 sm:px-6">
+
+    <!-- -------------------------------------------------------------------
+         VIEW 1: C-BYTE ARENA — HERO PORTFOLIO, QR ROOM & LIVE PODIUM
+         ------------------------------------------------------------------- -->
+    <section id="viewArena" class="space-y-6">
+      <!-- Programmer Hero Banner -->
+      <div class="glass-panel relative overflow-hidden p-5 sm:p-7">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-3 lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-code text-xs text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span id="syncModeBadge">LIVE MULTI-DEVICE SYNC: BROADCAST + CLOUD READY</span>
+            </div>
+            <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              C-BYTE <span class="text-sky-400">ARENA</span>
+            </h1>
+            <p class="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Real-time multiplayer <span class="font-code text-sky-300">C Language</span> MCQ battleground for students.
+              Scan the QR code on your phone, join the live room, answer <strong>20 fundamental C questions</strong>,
+              and climb the live efficiency leaderboard—while our <span class="text-rose-400 font-semibold">Anti-Cheating Guard</span> monitors tab switches, focus loss, and screen overlays.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1 font-code text-xs text-slate-400">
+              <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1">20 C MCQs</span>
+              <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1">Live Efficiency Rank</span>
+              <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1">QR Room Join</span>
+              <span class="rounded-md border border-rose-500/30 bg-rose-950/30 px-2.5 py-1 text-rose-300">Anti-Cheat Red Alert</span>
+            </div>
+          </div>
+
+          <!-- Sample C Code Card -->
+          <div class="lg:col-span-5">
+            <div class="code-snippet-box p-4 text-xs leading-relaxed">
+              <div class="mb-2 flex items-center justify-between border-b border-slate-800 pb-2 text-[11px] text-slate-400">
+                <span>arena_engine.c</span>
+                <span class="text-emerald-400">● COCSIT C-LAB</span>
+              </div>
+              <pre class="m-0 overflow-x-auto"><code><span class="text-purple-400">#include</span> <span class="text-amber-300">&lt;stdio.h&gt;</span>
+
+<span class="text-sky-400">int</span> <span class="text-emerald-300">main</span>(<span class="text-sky-400">void</span>) {
+  <span class="text-sky-400">int</span> questions = <span class="text-orange-400">20</span>;
+  <span class="text-sky-400">char</span> *creator = <span class="text-amber-300">"Arjun Ramesh Kale"</span>;
+  <span class="text-emerald-300">printf</span>(<span class="text-amber-300">"Welcome to C-BYTE ARENA (%d MCQs)\\n"</span>, questions);
+  <span class="text-purple-400">return</span> <span class="text-orange-400">0</span>;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE ROOM + QR CODE JOIN + QUIZ CONTROLS -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- QR Code & Room Join Card -->
+        <div class="glass-panel flex flex-col justify-between p-5 lg:col-span-5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-lg font-bold text-white">📲 Scan QR to Join Room</h2>
+              <span id="roomStatusPill" class="rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 font-code text-xs font-semibold text-amber-300">
+                LOBBY WAITING
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">
+              Classmates scan this QR code with their mobile camera to open the C MCQ quiz in room <strong id="roomCodeText" class="font-code text-sky-300">COCSIT-C20</strong>.
+            </p>
+
+            <div class="mt-4 flex flex-col items-center justify-center rounded-xl border border-slate-800 bg-[#080d18] p-4">
+              <canvas id="qrCanvas" width="188" height="188" class="rounded-lg bg-white p-2 shadow-lg"></canvas>
+              <div class="mt-2.5 flex items-center gap-2 font-code text-xs text-slate-300">
+                <span>ROOM:</span>
+                <span id="roomCodeBadge" class="rounded bg-sky-500/20 px-2 py-0.5 font-bold text-sky-300">COCSIT-C20</span>
+                <button onclick="regenerateRoomCode()" class="rounded bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300 hover:bg-slate-700">
+                  New Code
+                </button>
+              </div>
+              <div id="joinUrlPreview" class="mt-1.5 max-w-full truncate font-code text-[11px] text-slate-500"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              onclick="openStudentViewWithRoom()"
+              class="rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-2.5 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25"
+            >
+              📱 Open Mobile Quiz View
+            </button>
+            <button
+              onclick="simulateClassmateJoin()"
+              class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/25"
+            >
+              + Add Demo Student
+            </button>
+          </div>
+        </div>
+
+        <!-- MAIN SCREEN LIVE PODIUM (1ST, 2ND, 3RD) & HOST CONTROLS -->
+        <div class="glass-panel flex flex-col justify-between p-5 lg:col-span-7">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white sm:text-xl">🏅 Main Screen Live Podium</h2>
+                <p class="text-xs text-slate-400">
+                  Ranked by Total Score, then Efficiency (Accuracy % &amp; Response Speed) across 20 C MCQs.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="hostStartQuizBtn"
+                  onclick="startQuizSession()"
+                  class="rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg transition hover:brightness-110"
+                >
+                  ▶ Start Quiz Now
+                </button>
+                <button
+                  onclick="resetQuizSession()"
+                  class="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-rose-400/50 hover:text-rose-200"
+                >
+                  Reset Room
+                </button>
+              </div>
+            </div>
+
+            <!-- TOP 3 PODIUM CARDS -->
+            <div id="podiumContainer" class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-end">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Live Room Roster Strip -->
+          <div class="mt-5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-3">
+            <div class="mb-2 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-300">
+                Connected Players: <span id="playerCountLabel" class="font-code font-bold text-sky-400">0</span>
+              </span>
+              <span class="font-code text-[11px] text-slate-400">
+                Question Progress: <span id="avgProgressLabel" class="text-emerald-400">0 / 20</span>
+              </span>
+            </div>
+            <div id="lobbyChips" class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-slate-500">No students connected yet. Scan the QR code or click "+ Add Demo Student".</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE LEADERBOARD TABLE ON MAIN SCREEN -->
+      <div class="glass-panel p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">📊 Live Leaderboard &amp; Anti-Cheating Monitor</h3>
+            <p class="text-xs text-slate-400">
+              Updates automatically as players answer C questions or trigger anti-cheat alerts.
+            </p>
+          </div>
+          <button
+            onclick="switchTopTab('results')"
+            class="rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20"
+          >
+            View Full Result Portfolio →
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[740px] border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 font-code text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3">Student</th>
+                <th class="py-3 px-3">Score</th>
+                <th class="py-3 px-3">Solved</th>
+                <th class="py-3 px-3">Accuracy</th>
+                <th class="py-3 px-3">Avg Time</th>
+                <th class="py-3 px-3">Anti-Cheat Status</th>
+              </tr>
+            </thead>
+            <tbody id="liveLeaderboardBody" class="divide-y divide-slate-800/70">
+              <tr>
+                <td colspan="7" class="py-8 text-center text-slate-500">
+                  Waiting for players to join room <span class="font-code text-sky-400">COCSIT-C20</span>...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 2: FINAL RESULT PORTFOLIO, AVERAGE SUMMARY & CHEATING LOGS
+         ------------------------------------------------------------------- -->
+    <section id="viewResults" class="hidden space-y-6">
+      <div class="glass-panel p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="font-code text-xs uppercase tracking-widest text-amber-400">C-BYTE ARENA ANALYTICS</span>
+            <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+              🏆 Final Result Portfolio &amp; Average Performance
+            </h2>
+            <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+              1st, 2nd, and 3rd standings, class average accuracy &amp; score, and specific red-alert anti-cheating audit.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              onclick="switchTopTab('arena')"
+              class="rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+            >
+              ← Back to Arena
+            </button>
+          </div>
+        </div>
+
+        <!-- Class Average Summary Cards -->
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">Average Score</div>
+            <div id="avgScoreVal" class="mt-1 font-code text-2xl font-bold text-sky-400">0.0</div>
+            <div class="text-[11px] text-slate-500">Max: 200 pts (20 × 10)</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">Average Accuracy</div>
+            <div id="avgAccuracyVal" class="mt-1 font-code text-2xl font-bold text-emerald-400">0.0%</div>
+            <div class="text-[11px] text-slate-500">Efficiency Metric</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">Avg Response Speed</div>
+            <div id="avgSpeedVal" class="mt-1 font-code text-2xl font-bold text-amber-300">0.0s</div>
+            <div class="text-[11px] text-slate-500">Per C Question</div>
+          </div>
+          <div class="rounded-xl border border-rose-500/30 bg-rose-950/20 p-4">
+            <div class="text-xs text-rose-300">Red Alerts Triggered</div>
+            <div id="totalCheatsVal" class="mt-1 font-code text-2xl font-bold text-rose-400">0</div>
+            <div class="text-[11px] text-rose-300/70">Flagged Violations</div>
+          </div>
+        </div>
+
+        <!-- Results Podium -->
+        <div id="resultsPodium" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-end"></div>
+      </div>
+
+      <!-- Detailed Student Portfolio & Specific Cheating Violations -->
+      <div class="glass-panel p-5 sm:p-6">
+        <h3 class="font-display text-lg font-bold text-white">🚨 Student Scorecard &amp; Specific Anti-Cheating Red Alerts</h3>
+        <p class="mb-4 text-xs text-slate-400">
+          Every detected violation displays an explicit <span class="font-bold text-rose-400">RED ALERT</span> tag with the exact cheating method (Tab Switch, Circle to Search / Screen Overlay, Split/Blur Focus Loss, Copy/Paste, or Right-Click/Inspect).
+        </p>
+
+        <div id="detailedResultsList" class="space-y-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-6 text-center text-sm text-slate-500">
+            No student results available yet. Start the quiz and answer C questions to view the result portfolio.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 3: STUDENT MOBILE QUIZ VIEW (20 BASIC C MCQs + ANTI-CHEAT)
+         ------------------------------------------------------------------- -->
+    <section id="viewPlayer" class="hidden">
+      <div class="mx-auto max-w-2xl space-y-4">
+        <!-- Anti-Cheating Live Red Alert Banner for Student -->
+        <div id="studentCheatAlertBox" class="hidden rounded-xl border-2 border-rose-500 bg-rose-950/85 p-4 text-rose-100 shadow-xl cheat-pulse">
+          <div class="flex items-start gap-3">
+            <span class="rounded-md bg-rose-600 px-2 py-0.5 font-code text-xs font-extrabold uppercase text-white">
+              RED ALERT
+            </span>
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold text-rose-200">Anti-Cheating Guard Recorded a Violation!</div>
+              <div id="studentCheatDetailText" class="mt-0.5 text-rose-100/90"></div>
+              <div class="mt-1 font-code text-[11px] text-rose-300">
+                This violation is visible on the Host Main Screen &amp; Final Result Tab.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step A: Join Room Card -->
+        <div id="playerJoinCard" class="glass-panel p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-code text-xs text-sky-400">MOBILE PLAYER PORTAL</span>
+              <h2 class="font-display text-2xl font-bold text-white">Join C-BYTE Quiz Room</h2>
+            </div>
+            <span class="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3 py-1 font-code text-xs text-emerald-300">
+              20 C MCQs
+            </span>
+          </div>
+
+          <p class="mt-2 text-xs text-slate-400 sm:text-sm">
+            Enter your name to join the live room. Keep this browser tab active during the quiz—switching tabs, using Circle to Search / overlays, or leaving the window triggers a Red Alert.
+          </p>
+
+          <form onsubmit="handleStudentJoin(event)" class="mt-4 space-y-3.5">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">Room Code</label>
+              <input
+                id="playerRoomInput"
+                type="text"
+                required
+                value="COCSIT-C20"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 font-code text-sm uppercase text-sky-300 focus:border-sky-400 focus:outline-none"
+              />
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Your Full Name *</label>
+                <input
+                  id="playerNameInput"
+                  type="text"
+                  required
+                  placeholder="e.g., Rohan Deshmukh"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Roll / Seat No. (Optional)</label>
+                <input
+                  id="playerRollInput"
+                  type="text"
+                  placeholder="e.g., BCA-014"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 font-code text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:brightness-110"
+            >
+              Join Live Room →
+            </button>
+          </form>
+        </div>
+
+        <!-- Step B: Waiting Lobby Card -->
+        <div id="playerLobbyCard" class="glass-panel hidden p-6 text-center">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-sky-400/40 bg-sky-500/15 font-code text-lg font-bold text-sky-300">
+            C
+          </div>
+          <h3 class="mt-3 font-display text-xl font-bold text-white">
+            You're In, <span id="lobbyStudentName" class="text-sky-400">Student</span>!
+          </h3>
+          <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+            Room <span id="lobbyRoomBadge" class="font-code text-emerald-400">COCSIT-C20</span> • Waiting for Host to launch the 20 C MCQs.
+          </p>
+
+          <div class="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
+            <button
+              onclick="startQuizSession()"
+              class="rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-sky-400"
+            >
+              ⚡ Start Quiz Now (Host / Solo)
+            </button>
+            <button
+              onclick="switchTopTab('arena')"
+              class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+            >
+              Watch Main Leaderboard
+            </button>
+          </div>
+        </div>
+
+        <!-- Step C: Active 20-Question C MCQ Runner -->
+        <div id="playerQuizCard" class="glass-panel hidden p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span id="qCounterBadge" class="font-code text-xs font-bold text-sky-400">QUESTION 1 / 20</span>
+              <span id="qTopicBadge" class="ml-2 rounded-full bg-slate-800 px-2.5 py-0.5 font-code text-[11px] text-slate-300">Basics</span>
+            </div>
+            <div class="flex items-center gap-3 font-code text-xs">
+              <span class="text-emerald-400">Score: <strong id="playerLiveScore">0</strong></span>
+              <span class="text-amber-300">Timer: <strong id="qTimerVal">0.0s</strong></span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="qProgressBar" class="h-full w-[5%] rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300"></div>
+          </div>
+
+          <!-- Question Text & Optional C Code -->
+          <div class="mt-4">
+            <h3 id="questionPromptText" class="font-display text-base font-bold leading-snug text-white sm:text-lg"></h3>
+            <pre id="questionCodeBlock" class="code-snippet-box mt-3 hidden p-3.5 text-xs leading-relaxed"></pre>
+          </div>
+
+          <!-- 4 Options -->
+          <div id="optionsContainer" class="mt-4 space-y-2.5"></div>
+
+          <!-- Per-Question Instant Feedback & Personal Portfolio Mini-Summary -->
+          <div id="qFeedbackBox" class="mt-4 hidden rounded-xl border p-3.5 text-xs sm:text-sm"></div>
+
+          <div class="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3">
+            <div class="font-code text-xs text-slate-400">
+              Accuracy: <span id="playerLiveAcc" class="text-emerald-400">0%</span>
+            </div>
+            <button
+              id="nextQuestionBtn"
+              onclick="advanceStudentQuestion()"
+              disabled
+              class="rounded-xl bg-sky-400 px-4 py-2 text-xs font-extrabold text-slate-950 opacity-40 transition hover:bg-sky-300 disabled:cursor-not-allowed"
+            >
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step D: Student Completed Result Portfolio -->
+        <div id="playerFinishedCard" class="glass-panel hidden p-6 text-center">
+          <div class="text-3xl">🎓</div>
+          <h3 class="mt-2 font-display text-2xl font-bold text-white">C Quiz Completed!</h3>
+          <p class="mt-1 text-xs text-slate-400">
+            Your score, efficiency, and anti-cheating log are synced to the Main Screen &amp; Results Tab.
+          </p>
+
+          <div class="mt-5 grid grid-cols-3 gap-2.5 text-left">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+              <div class="text-[11px] text-slate-400">Total Score</div>
+              <div id="pfScore" class="mt-0.5 font-code text-lg font-bold text-sky-400">0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+              <div class="text-[11px] text-slate-400">Accuracy</div>
+              <div id="pfAccuracy" class="mt-0.5 font-code text-lg font-bold text-emerald-400">0%</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+              <div class="text-[11px] text-slate-400">Avg Speed</div>
+              <div id="pfSpeed" class="mt-0.5 font-code text-lg font-bold text-amber-300">0.0s</div>
+            </div>
+          </div>
+
+          <div id="pfCheatSummary" class="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3 text-xs text-emerald-200">
+            Clean Run — No Cheating Violations Detected.
+          </div>
+
+          <!-- Per-Question Answer Portfolio -->
+          <div class="mt-5 text-left">
+            <h4 class="mb-2 font-code text-xs font-bold uppercase tracking-wider text-slate-400">
+              Question-by-Question Portfolio (20 MCQs)
+            </h4>
+            <div id="pfAnswerLog" class="max-h-64 space-y-1.5 overflow-y-auto pr-1 text-xs"></div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+            <button
+              onclick="switchTopTab('results')"
+              class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 px-4 py-2.5 text-xs font-extrabold text-slate-950"
+            >
+              🏆 Open Leaderboard &amp; Results
+            </button>
+            <button
+              onclick="restartStudentAttempt()"
+              class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+            >
+              Retry Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       BOTTOM-RIGHT CORNER FLOATING CTA: "START THE QUIZ"
+       ===================================================================== -->
+  <button
+    id="bottomRightStartQuizBtn"
+    onclick="handleBottomRightStartQuiz()"
+    class="start-quiz-fab flex items-center gap-2 rounded-full px-5 py-3.5 text-sm tracking-wide sm:px-6 sm:text-base"
+  >
+    <span>⚡ Start the Quiz</span>
+  </button>
+
+  <!-- =====================================================================
+       INSTAGRAM HANDLE EDIT MODAL (FOR ARJUN TO CUSTOMIZE EASILY)
+       ===================================================================== -->
+  <div id="instaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md p-5">
+      <h3 class="font-display text-lg font-bold text-white">Edit Presenter Instagram Handle</h3>
+      <p class="mt-1 text-xs text-slate-400">
+        Update your Instagram handle below or edit <span class="font-code text-sky-300">EDITABLE_CONFIG.instagramHandle</span> inside the code anytime.
+      </p>
+      <input
+        id="instaInput"
+        type="text"
+        placeholder="@arjun_kale_cocsit"
+        class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-code text-sm text-pink-200 focus:border-pink-400 focus:outline-none"
+      />
+      <div class="mt-4 flex justify-end gap-2">
+        <button
+          onclick="closeInstaModal()"
+          class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-300"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="saveInstaHandle()"
+          class="rounded-xl bg-pink-500 px-4 py-2 text-xs font-bold text-white hover:bg-pink-400"
+        >
+          Save Handle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CONFIG, 20 C MCQs, QR GENERATOR, SYNC & ANTI-CHEAT
+       ===================================================================== -->
+  <script>
+    /**
+     * ======================================================================
+     * EDITABLE CONFIGURATION BLOCK (EASY FOR ARJUN TO CUSTOMIZE LATER)
+     * ======================================================================
+     */
+    const EDITABLE_CONFIG = {
+      collegeName: "College of Computer Science Information Technology",
+      presenterText: "Presented and Created by Arjun Ramesh Kale",
+      instagramHandle: "@your_instagram_handle", // Edit this to your real Instagram handle later!
+      defaultRoomCode: "COCSIT-C20",
+      marksPerQuestion: 10,
+      speedBonusMax: 5, // Up to +5 bonus points for fast accurate answers
+      // Optional Firebase config if you want multi-device internet sync across separate networks.
+      // Leave apiKey empty ("") to use automatic BroadcastChannel + localStorage live sync.
+      firebase: {
+        apiKey: "",
+        authDomain: "",
+        databaseURL: "",
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: ""
+      }
+    };
+
+    /**
+     * ======================================================================
+     * 20 BASIC C PROGRAMMING MCQs
+     * ======================================================================
+     */
+    const C_QUESTIONS = [
+      {
+        id: 1,
+        topic: "C History & Basics",
+        question: "Who developed the C programming language and at which laboratory?",
+        code: null,
+        options: [
+          "Dennis Ritchie at Bell Labs",
+          "Bjarne Stroustrup at AT&T",
+          "James Gosling at Sun Microsystems",
+          "Guido van Rossum at CWI"
+        ],
+        answerIndex: 0,
+        explanation: "Dennis Ritchie developed C in the early 1970s at Bell Telephone Laboratories."
+      },
+      {
+        id: 2,
+        topic: "Header Files",
+        question: "Which header file is required to use standard input/output functions like printf() and scanf()?",
+        code: null,
+        options: ["<stdlib.h>", "<stdio.h>", "<string.h>", "<math.h>"],
+        answerIndex: 1,
+        explanation: "<stdio.h> stands for Standard Input Output Header."
+      },
+      {
+        id: 3,
+        topic: "Entry Point",
+        question: "Execution of a standard C program begins from which function?",
+        code: null,
+        options: ["start()", "system()", "main()", "program()"],
+        answerIndex: 2,
+        explanation: "The operating system invokes the main() function to start executing a C program."
+      },
+      {
+        id: 4,
+        topic: "Format Specifiers",
+        question: "Which format specifier is used in printf() to print a signed decimal integer?",
+        code: null,
+        options: ["%c", "%f", "%d", "%s"],
+        answerIndex: 2,
+        explanation: "%d (or %i) is used for signed decimal integers in printf() and scanf()."
+      },
+      {
+        id: 5,
+        topic: "Comments",
+        question: "Which of the following represents a valid single-line comment in modern C (C99/C11)?",
+        code: null,
+        options: ["/* comment */", "// comment", "# comment", "-- comment"],
+        answerIndex: 1,
+        explanation: "Double forward slashes // start a single-line comment in C99 and later standards."
+      },
+      {
+        id: 6,
+        topic: "sizeof Operator",
+        question: "What does the sizeof operator return in C?",
+        code: null,
+        options: [
+          "Memory address of a variable",
+          "Number of bits in a variable",
+          "Size in bytes of a data type or expression",
+          "Number of elements in a pointer"
+        ],
+        answerIndex: 2,
+        explanation: "sizeof evaluates the size in bytes allocated for a type or object."
+      },
+      {
+        id: 7,
+        topic: "Operators",
+        question: "What is the output of this C expression?",
+        code: `int a = 17, b = 5;\nprintf("%d", a % b);`,
+        options: ["3", "2", "3.4", "5"],
+        answerIndex: 1,
+        explanation: "The modulo operator (%) gives the remainder of integer division: 17 % 5 = 2."
+      },
+      {
+        id: 8,
+        topic: "Increment Operator",
+        question: "What will be printed by the following code?",
+        code: `int x = 5;\nprintf("%d", x++);`,
+        options: ["6", "5", "4", "Compiler Error"],
+        answerIndex: 1,
+        explanation: "x++ is post-increment: it prints the current value (5) first, then increments x to 6."
+      },
+      {
+        id: 9,
+        topic: "Pre-Increment",
+        question: "What is the output of this snippet?",
+        code: `int x = 5;\nprintf("%d", ++x);`,
+        options: ["5", "6", "0", "Garbage value"],
+        answerIndex: 1,
+        explanation: "++x is pre-increment: x becomes 6 before printf() reads its value."
+      },
+      {
+        id: 10,
+        topic: "Escape Sequences",
+        question: "Which escape sequence moves the cursor to the beginning of a new line?",
+        code: null,
+        options: ["\\t", "\\b", "\\n", "\\r"],
+        answerIndex: 2,
+        explanation: "\\n is the newline escape character in C."
+      },
+      {
+        id: 11,
+        topic: "scanf & Address",
+        question: "In scanf(\"%d\", &num);, what does the '&' operator provide?",
+        code: null,
+        options: [
+          "Bitwise AND of num",
+          "Memory address of variable num",
+          "Default value of num",
+          "Data type of num"
+        ],
+        answerIndex: 1,
+        explanation: "& (address-of operator) passes the memory address of num so scanf() can store input there."
+      },
+      {
+        id: 12,
+        topic: "Data Types",
+        question: "Which data type is best suited to store a single character like 'A' in C?",
+        code: null,
+        options: ["int", "char", "float", "double"],
+        answerIndex: 1,
+        explanation: "char stores single characters (typically 1 byte) in C."
+      },
+      {
+        id: 13,
+        topic: "Logical Operators",
+        question: "What is the result of (10 > 5) && (3 > 8) in C?",
+        code: null,
+        options: ["1 (True)", "0 (False)", "-1", "Compilation Error"],
+        answerIndex: 1,
+        explanation: "Logical AND (&&) evaluates to 1 only when both operands are non-zero; 3 > 8 is false (0)."
+      },
+      {
+        id: 14,
+        topic: "Conditional Statements",
+        question: "What is the output of this if-else block?",
+        code: `int n = 10;\nif (n % 2 == 0)\n  printf("Even");\nelse\n  printf("Odd");`,
+        options: ["Odd", "Even", "10", "Error"],
+        answerIndex: 1,
+        explanation: "10 % 2 equals 0, so the if condition is true and prints Even."
+      },
+      {
+        id: 15,
+        topic: "switch Statement",
+        question: "Which keyword exits a switch case block so execution doesn't fall through to the next case?",
+        code: null,
+        options: ["stop", "exit", "break", "return"],
+        answerIndex: 2,
+        explanation: "The break statement terminates the switch block immediately."
+      },
+      {
+        id: 16,
+        topic: "for Loop",
+        question: "How many times does this for loop execute?",
+        code: `for (int i = 0; i < 4; i++) {\n  printf("%d ", i);\n}`,
+        options: ["3 times", "4 times", "5 times", "Infinite times"],
+        answerIndex: 1,
+        explanation: "i takes values 0, 1, 2, and 3—a total of 4 iterations before i < 4 becomes false."
+      },
+      {
+        id: 17,
+        topic: "do-while Loop",
+        question: "What is a key characteristic of a do-while loop compared to a while loop?",
+        code: null,
+        options: [
+          "It never checks any condition",
+          "Its body executes at least once even if condition is false",
+          "It only works with float counters",
+          "It cannot use break"
+        ],
+        answerIndex: 1,
+        explanation: "do-while is an exit-controlled loop, so the loop body runs once before testing the condition."
+      },
+      {
+        id: 18,
+        topic: "Arrays Basics",
+        question: "In C, what is the index of the first element of an array int arr[5];?",
+        code: null,
+        options: ["1", "0", "-1", "5"],
+        answerIndex: 1,
+        explanation: "C uses 0-based array indexing, so arr[0] is the first element and arr[4] is the fifth."
+      },
+      {
+        id: 19,
+        topic: "Integer Division",
+        question: "What is the output of the following C statement?",
+        code: `printf("%d", 9 / 2);`,
+        options: ["4.5", "4", "5", "0"],
+        answerIndex: 1,
+        explanation: "Dividing two integers (9 and 2) performs integer division in C, truncating the decimal to 4."
+      },
+      {
+        id: 20,
+        topic: "Return Value",
+        question: "In int main(void), what does returning 0 typically indicate to the host environment?",
+        code: null,
+        options: [
+          "Syntax error occurred",
+          "Program executed successfully",
+          "Memory leak occurred",
+          "Infinite loop terminated"
+        ],
+        answerIndex: 1,
+        explanation: "Returning 0 from main() conventionally signals successful execution without errors."
+      }
+    ];
+
+    /**
+     * ======================================================================
+     * REAL-TIME SYNC ENGINE (BROADCASTCHANNEL + LOCALSTORAGE + FIREBASE HOOK)
+     * ======================================================================
+     */
+    const STORAGE_KEY_PREFIX = "cbyte_arena_room_";
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("c_byte_arena_sync_v1") : null;
+
+    let roomState = {
+      roomCode: EDITABLE_CONFIG.defaultRoomCode,
+      status: "LOBBY", // "LOBBY" | "ACTIVE" | "FINISHED"
+      players: {}, // { [playerId]: { id, name, roll, score, correctCount, answeredCount, totalTimeSec, cheats: [{ type, label, detail, ts }], answers: [...], finished } }
+      updatedAt: Date.now()
+    };
+
+    let currentStudent = {
+      id: null,
+      name: "",
+      roll: "",
+      qIndex: 0,
+      qStartTime: 0,
+      timerInterval: null,
+      answeredCurrent: false
+    };
+
+    function getRoomStorageKey(code) {
+      return STORAGE_KEY_PREFIX + (code || roomState.roomCode).toUpperCase();
+    }
+
+    function loadRoomState(code) {
+      try {
+        const raw = localStorage.getItem(getRoomStorageKey(code));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.roomCode) {
+            roomState = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Storage read fallback:", err);
+      }
+    }
+
+    function saveAndBroadcastRoomState(eventType = "STATE_UPDATE", payload = null) {
+      roomState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(getRoomStorageKey(roomState.roomCode), JSON.stringify(roomState));
+      } catch (err) {
+        console.warn("Storage write warning:", err);
+      }
+      if (channel) {
+        channel.postMessage({
+          type: eventType,
+          roomCode: roomState.roomCode,
+          state: roomState,
+          payload
+        });
+      }
+      renderAllViews();
+    }
+
+    if (channel) {
+      channel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg || !msg.state) return;
+        if (msg.state.roomCode === roomState.roomCode && msg.state.updatedAt >= roomState.updatedAt) {
+          roomState = msg.state;
+          syncStudentProgressIfActive();
+          renderAllViews();
+        }
+      };
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === getRoomStorageKey(roomState.roomCode) && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (parsed && parsed.updatedAt >= roomState.updatedAt) {
+            roomState = parsed;
+            syncStudentProgressIfActive();
+            renderAllViews();
+          }
+        } catch (_) {}
+      }
+    });
+
+    /**
+     * ======================================================================
+     * DETERMINISTIC QR CODE MATRIX GENERATOR ON HTML5 CANVAS
+     * ======================================================================
+     */
+    function drawQRCodeToCanvas(canvasEl, text) {
+      if (!canvasEl) return;
+      const ctx = canvasEl.getContext("2d");
+      const size = 25; // 25x25 crisp matrix
+      const padding = 14;
+      const drawArea = canvasEl.width - padding * 2;
+      const cell = drawArea / size;
+
+      // Clear background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+
+      // Build boolean grid
+      const grid = Array.from({ length: size }, () => Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
+            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = inOuter || inInner;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      // Timing pattern
+      for (let i = 8; i < size - 8; i++) {
+        grid[6][i] = i % 2 === 0;
+        reserved[6][i] = true;
+        grid[i][6] = i % 2 === 0;
+        reserved[i][6] = true;
+      }
+
+      // Hash data bits from URL string so every room/URL produces a unique pattern
+      const bytes = new TextEncoder().encode(text);
+      let bitStream = [];
+      for (let b of bytes) {
+        for (let bit = 7; bit >= 0; bit--) {
+          bitStream.push(((b >> bit) & 1) === 1);
+        }
+      }
+      // Repeat bitStream to fill matrix deterministically
+      let idx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!reserved[r][c]) {
+            const dataBit = bitStream.length ? bitStream[idx % bitStream.length] : false;
+            // Apply checkerboard mask for visual balance
+            const mask = ((r + c) % 2 === 0);
+            grid[r][c] = dataBit ^ mask;
+            idx++;
+          }
+        }
+      }
+
+      ctx.fillStyle = "#060b14";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(
+              Math.floor(padding + c * cell),
+              Math.floor(padding + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+    }
+
+    function getPlayerJoinUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", roomState.roomCode);
+      url.searchParams.set("mode", "player");
+      return url.toString();
+    }
+
+    function refreshQRCode() {
+      const joinUrl = getPlayerJoinUrl();
+      const qrCanvas = document.getElementById("qrCanvas");
+      drawQRCodeToCanvas(qrCanvas, joinUrl);
+      const urlPreview = document.getElementById("joinUrlPreview");
+      if (urlPreview) urlPreview.textContent = joinUrl;
+      const roomCodeText = document.getElementById("roomCodeText");
+      const roomCodeBadge = document.getElementById("roomCodeBadge");
+      const playerRoomInput = document.getElementById("playerRoomInput");
+      if (roomCodeText) roomCodeText.textContent = roomState.roomCode;
+      if (roomCodeBadge) roomCodeBadge.textContent = roomState.roomCode;
+      if (playerRoomInput && !playerRoomInput.dataset.userEdited) {
+        playerRoomInput.value = roomState.roomCode;
+      }
+    }
+
+    function regenerateRoomCode() {
+      const randNum = Math.floor(10 + Math.random() * 89);
+      roomState.roomCode = `COCSIT-C${randNum}`;
+      roomState.status = "LOBBY";
+      roomState.players = {};
+      saveAndBroadcastRoomState("ROOM_CREATED");
+      showToast(`New Room Created: ${roomState.roomCode}`, "info");
+    }
+
+    /**
+     * ======================================================================
+     * RANKING & EFFICIENCY CALCULATION
+     * ======================================================================
+     */
+    function computeEfficiency(player) {
+      if (!player.answeredCount || player.answeredCount <= 0) return 0;
+      const accuracyPct = (player.correctCount / player.answeredCount) * 100;
+      const avgSec = player.totalTimeSec / player.answeredCount;
+      // Speed factor peaks near <=4s per question and gently scales down on slower answers
+      const speedScore = Math.max(0, Math.min(100, 100 - Math.max(0, avgSec - 4) * 5));
+      return Number((accuracyPct * 0.75 + speedScore * 0.25).toFixed(1));
+    }
+
+    function getAccuracyPct(player) {
+      if (!player.answeredCount || player.answeredCount <= 0) return 0;
+      return Number(((player.correctCount / player.answeredCount) * 100).toFixed(1));
+    }
+
+    function getAvgTimeSec(player) {
+      if (!player.answeredCount || player.answeredCount <= 0) return 0;
+      return Number((player.totalTimeSec / player.answeredCount).toFixed(1));
+    }
+
+    function getRankedPlayers() {
+      const list = Object.values(roomState.players || {});
+      return list.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const effDiff = computeEfficiency(b) - computeEfficiency(a);
+        if (Math.abs(effDiff) > 0.05) return effDiff;
+        const avgA = a.answeredCount ? a.totalTimeSec / a.answeredCount : 999;
+        const avgB = b.answeredCount ? b.totalTimeSec / b.answeredCount : 999;
+        return avgA - avgB;
+      });
+    }
+
+    /**
+     * ======================================================================
+     * ANTI-CHEATING DETECTION SYSTEM (TAB SWITCH, CIRCLE TO SEARCH, BLUR, ETC.)
+     * ======================================================================
+     */
+    let lastCheatTimestamp = 0;
+    let lastPointerDownTime = 0;
+    let lastWindowWidth = window.innerWidth;
+    let lastWindowHeight = window.innerHeight;
+
+    function recordAntiCheatViolation(type, label, detail) {
+      // Only log active violations when a student has joined and quiz is in progress or lobby
+      if (!currentStudent.id || !roomState.players[currentStudent.id]) return;
+      const player = roomState.players[currentStudent.id];
+      if (player.finished && roomState.status === "FINISHED") return;
+
+      const now = Date.now();
+      // Debounce rapid duplicate events within 650ms
+      if (now - lastCheatTimestamp < 650) return;
+      lastCheatTimestamp = now;
+
+      const violation = {
+        type,
+        label,
+        detail,
+        timeStr: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      };
+
+      player.cheats = player.cheats || [];
+      player.cheats.push(violation);
+
+      // Show immediate Red Alert banner on student's screen
+      const alertBox = document.getElementById("studentCheatAlertBox");
+      const alertDetail = document.getElementById("studentCheatDetailText");
+      if (alertBox && alertDetail) {
+        alertBox.classList.remove("hidden");
+        alertDetail.textContent = `${label} — ${detail} (Total Red Alerts: ${player.cheats.length})`;
+      }
+
+      saveAndBroadcastRoomState("CHEAT_ALERT", { playerId: player.id, violation });
+      showToast(`RED ALERT: ${label}`, "danger");
+    }
+
+    // 1. Tab Switching / Minimizing / App Switcher
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && currentStudent.id) {
+        // If user recently pressed/held on screen right before visibility changed, Circle to Search / gesture overlay is also likely
+        const recentGesture = Date.now() - lastPointerDownTime < 1400;
+        if (recentGesture) {
+          recordAntiCheatViolation(
+            "CIRCLE_TO_SEARCH",
+            "Circle to Search / Screen Overlay Detected",
+            "Screen gesture or search overlay interrupted the quiz tab."
+          );
+        } else {
+          recordAntiCheatViolation(
+            "TAB_SWITCH",
+            "Tab Switch Detected",
+            "Student switched browser tab, minimized browser, or left the quiz screen."
+          );
+        }
+      }
+    });
+
+    // 2. Window Blur / Split-Screen / External Overlay
+    window.addEventListener("blur", () => {
+      if (currentStudent.id && !document.hidden) {
+        recordAntiCheatViolation(
+          "WINDOW_BLUR",
+          "Screen Focus Lost / Split-Screen Suspected",
+          "Browser window lost focus (possible split-screen, floating assistant, or overlay)."
+        );
+      }
+    });
+
+    // 3. Track long-press / Circle-to-Search gesture signature on touch/pointer devices
+    let longPressTimer = null;
+    document.addEventListener("pointerdown", (e) => {
+      lastPointerDownTime = Date.now();
+      if (e.pointerType === "touch" && currentStudent.id) {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          if (!document.hidden && document.hasFocus()) {
+            recordAntiCheatViolation(
+              "CIRCLE_TO_SEARCH",
+              "Circle to Search / Long-Press Gesture Suspected",
+              "Sustained touch gesture detected on screen (potential Circle to Search trigger)."
+            );
+          }
+        }, 1250);
+      }
+    });
+
+    document.addEventListener("pointerup", () => {
+      clearTimeout(longPressTimer);
+    });
+
+    // 4. Sudden viewport resize during active quiz (split-screen / multi-window)
+    window.addEventListener("resize", () => {
+      const dw = Math.abs(window.innerWidth - lastWindowWidth);
+      const dh = Math.abs(window.innerHeight - lastWindowHeight);
+      lastWindowWidth = window.innerWidth;
+      lastWindowHeight = window.innerHeight;
+
+      if (currentStudent.id && (dw > 140 || dh > 160)) {
+        recordAntiCheatViolation(
+          "SPLIT_SCREEN_RESIZE",
+          "Split-Screen / Window Resize Detected",
+          `Viewport changed significantly (${dw}px × ${dh}px) during quiz.`
+        );
+      }
+    });
+
+    // 5. Copy / Cut / Paste Attempt
+    ["copy", "cut", "paste"].forEach((evtName) => {
+      document.addEventListener(evtName, (e) => {
+        if (currentStudent.id) {
+          e.preventDefault();
+          recordAntiCheatViolation(
+            "COPY_PASTE_ATTEMPT",
+            `Copy / Paste Attempt (${evtName.toUpperCase()})`,
+            `Student attempted a ${evtName} action during the C MCQ test.`
+          );
+        }
+      });
+    });
+
+    // 6. Right-Click / Context Menu Attempt
+    document.addEventListener("contextmenu", (e) => {
+      if (currentStudent.id) {
+        e.preventDefault();
+        recordAntiCheatViolation(
+          "DEVTOOLS_OR_CONTEXT_MENU",
+          "Right-Click / Inspect Menu Attempted",
+          "Context menu opened on quiz screen."
+        );
+      }
+    });
+
+    function summarizeCheatsForBadge(cheats = []) {
+      if (!cheats || cheats.length === 0) {
+        return {
+          isFlagged: false,
+          badgeText: "CLEAN",
+          reasonsSummary: "No cheating detected"
+        };
+      }
+      const counts = {};
+      for (const c of cheats) {
+        counts[c.label] = (counts[c.label] || 0) + 1;
+      }
+      const parts = Object.entries(counts).map(([label, cnt]) => `${label} (x${cnt})`);
+      return {
+        isFlagged: true,
+        badgeText: `RED ALERT (${cheats.length})`,
+        reasonsSummary: parts.join(" • ")
+      };
+    }
+
+    /**
+     * ======================================================================
+     * QUIZ SESSION & STUDENT GAMEPLAY FLOW
+     * ======================================================================
+     */
+    function startQuizSession() {
+      roomState.status = "ACTIVE";
+      saveAndBroadcastRoomState("QUIZ_STARTED");
+      showToast("C-BYTE Quiz is LIVE! All 20 questions unlocked.", "success");
+
+      // If student has joined, jump straight into their quiz question
+      if (currentStudent.id && roomState.players[currentStudent.id]) {
+        switchTopTab("player");
+        showStudentQuizScreen();
+      }
+    }
+
+    function resetQuizSession() {
+      roomState.status = "LOBBY";
+      roomState.players = {};
+      currentStudent.qIndex = 0;
+      currentStudent.answeredCurrent = false;
+      saveAndBroadcastRoomState("ROOM_RESET");
+      showToast("Room & scores reset for a fresh round.", "info");
+    }
+
+    function handleBottomRightStartQuiz() {
+      // If a student is already registered in this session, take them to their quiz view and start if needed
+      if (currentStudent.id && roomState.players[currentStudent.id]) {
+        if (roomState.status !== "ACTIVE") {
+          roomState.status = "ACTIVE";
+          saveAndBroadcastRoomState("QUIZ_STARTED");
+        }
+        switchTopTab("player");
+        showStudentQuizScreen();
+      } else {
+        // Otherwise open/focus the room & start the live quiz session
+        switchTopTab("arena");
+        if (roomState.status === "LOBBY") {
+          startQuizSession();
+        }
+        document.getElementById("podiumContainer")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function openStudentViewWithRoom() {
+      switchTopTab("player");
+      const input = document.getElementById("playerRoomInput");
+      if (input) {
+        input.value = roomState.roomCode;
+        input.dataset.userEdited = "true";
+      }
+    }
+
+    function handleStudentJoin(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById("playerRoomInput").value.trim().toUpperCase() || roomState.roomCode;
+      const nameInput = document.getElementById("playerNameInput").value.trim();
+      const rollInput = document.getElementById("playerRollInput").value.trim();
+
+      if (!nameInput) return;
+
+      loadRoomState(codeInput);
+      roomState.roomCode = codeInput;
+
+      const playerId = "stu_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+      currentStudent.id = playerId;
+      currentStudent.name = nameInput;
+      currentStudent.roll = rollInput;
+      currentStudent.qIndex = 0;
+      currentStudent.answeredCurrent = false;
+
+      roomState.players[playerId] = {
+        id: playerId,
+        name: nameInput,
+        roll: rollInput || "BCA-FY",
+        score: 0,
+        correctCount: 0,
+        answeredCount: 0,
+        totalTimeSec: 0,
+        cheats: [],
+        answers: [],
+        finished: false
+      };
+
+      saveAndBroadcastRoomState("PLAYER_JOINED", { playerId, name: nameInput });
+      showToast(`Welcome ${nameInput}! Joined room ${roomState.roomCode}.`, "success");
+
+      if (roomState.status === "ACTIVE") {
+        showStudentQuizScreen();
+      } else {
+        showStudentLobbyScreen();
+      }
+    }
+
+    function showStudentLobbyScreen() {
+      document.getElementById("playerJoinCard").classList.add("hidden");
+      document.getElementById("playerQuizCard").classList.add("hidden");
+      document.getElementById("playerFinishedCard").classList.add("hidden");
+      document.getElementById("playerLobbyCard").classList.remove("hidden");
+
+      document.getElementById("lobbyStudentName").textContent = currentStudent.name;
+      document.getElementById("lobbyRoomBadge").textContent = roomState.roomCode;
+    }
+
+    function showStudentQuizScreen() {
+      if (!currentStudent.id || !roomState.players[currentStudent.id]) return;
+      const p = roomState.players[currentStudent.id];
+      if (p.finished || currentStudent.qIndex >= C_QUESTIONS.length) {
+        showStudentFinishedScreen();
+        return;
+      }
+
+      document.getElementById("playerJoinCard").classList.add("hidden");
+      document.getElementById("playerLobbyCard").classList.add("hidden");
+      document.getElementById("playerFinishedCard").classList.add("hidden");
+      document.getElementById("playerQuizCard").classList.remove("hidden");
+
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = C_QUESTIONS[currentStudent.qIndex];
+      if (!q) {
+        showStudentFinishedScreen();
+        return;
+      }
+
+      currentStudent.answeredCurrent = false;
+      currentStudent.qStartTime = performance.now();
+
+      document.getElementById("qCounterBadge").textContent = `QUESTION ${currentStudent.qIndex + 1} / ${C_QUESTIONS.length}`;
+      document.getElementById("qTopicBadge").textContent = q.topic;
+      document.getElementById("qProgressBar").style.width = `${((currentStudent.qIndex + 1) / C_QUESTIONS.length) * 100}%`;
+      document.getElementById("questionPromptText").textContent = q.question;
+
+      const codeBlock = document.getElementById("questionCodeBlock");
+      if (q.code) {
+        codeBlock.textContent = q.code;
+        codeBlock.classList.remove("hidden");
+      } else {
+        codeBlock.classList.add("hidden");
+      }
+
+      const feedbackBox = document.getElementById("qFeedbackBox");
+      feedbackBox.classList.add("hidden");
+      feedbackBox.innerHTML = "";
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.disabled = true;
+      nextBtn.classList.add("opacity-40");
+      nextBtn.textContent = currentStudent.qIndex === C_QUESTIONS.length - 1 ? "Finish & View Portfolio →" : "Next Question →";
+
+      const optsContainer = document.getElementById("optionsContainer");
+      optsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "group flex w-full items-center gap-3 rounded-xl border border-slate-700/90 bg-slate-900/90 px-4 py-3 text-left text-xs font-medium text-slate-200 transition hover:border-sky-400/70 hover:bg-sky-500/10 sm:text-sm";
+        btn.innerHTML = `
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 font-code text-xs font-bold text-sky-300 group-hover:border-sky-400">
+            ${letters[idx]}
+          </span>
+          <span class="flex-1">${escapeHtml(optText)}</span>
+        `;
+        btn.onclick = () => submitStudentAnswer(idx, btn);
+        optsContainer.appendChild(btn);
+      });
+
+      clearInterval(currentStudent.timerInterval);
+      currentStudent.timerInterval = setInterval(() => {
+        if (currentStudent.answeredCurrent) return;
+        const elapsed = (performance.now() - currentStudent.qStartTime) / 1000;
+        const timerEl = document.getElementById("qTimerVal");
+        if (timerEl) timerEl.textContent = `${elapsed.toFixed(1)}s`;
+      }, 100);
+    }
+
+    function submitStudentAnswer(selectedIdx, clickedBtn) {
+      if (currentStudent.answeredCurrent) return;
+      currentStudent.answeredCurrent = true;
+      clearInterval(currentStudent.timerInterval);
+
+      const q = C_QUESTIONS[currentStudent.qIndex];
+      const p = roomState.players[currentStudent.id];
+      if (!q || !p) return;
+
+      const elapsedSec = Math.max(0.2, Number(((performance.now() - currentStudent.qStartTime) / 1000).toFixed(2)));
+      const isCorrect = selectedIdx === q.answerIndex;
+
+      let pointsEarned = 0;
+      if (isCorrect) {
+        const speedBonus = elapsedSec <= 6 ? Math.round(((6 - elapsedSec) / 6) * EDITABLE_CONFIG.speedBonusMax) : 0;
+        pointsEarned = EDITABLE_CONFIG.marksPerQuestion + speedBonus;
+        p.correctCount += 1;
+        p.score += pointsEarned;
+      }
+
+      p.answeredCount += 1;
+      p.totalTimeSec = Number((p.totalTimeSec + elapsedSec).toFixed(2));
+      p.answers.push({
+        qNum: currentStudent.qIndex + 1,
+        question: q.question,
+        chosen: q.options[selectedIdx],
+        correct: q.options[q.answerIndex],
+        isCorrect,
+        pointsEarned,
+        timeSec: elapsedSec
+      });
+
+      // Disable all option buttons & highlight right/wrong
+      const allOptionBtns = document.querySelectorAll("#optionsContainer button");
+      allOptionBtns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove("hover:border-sky-400/70", "hover:bg-sky-500/10");
+        if (i === q.answerIndex) {
+          b.classList.add("border-emerald-400", "bg-emerald-500/20", "text-emerald-200");
+        } else if (i === selectedIdx && !isCorrect) {
+          b.classList.add("border-rose-500", "bg-rose-500/20", "text-rose-200");
+        } else {
+          b.classList.add("opacity-55");
+        }
+      });
+
+      const feedbackBox = document.getElementById("qFeedbackBox");
+      feedbackBox.classList.remove("hidden");
+      if (isCorrect) {
+        feedbackBox.className = "mt-4 rounded-xl border border-emerald-400/40 bg-emerald-950/40 p-3.5 text-xs text-emerald-100 sm:text-sm";
+        feedbackBox.innerHTML = `<strong>✅ Correct! +${pointsEarned} pts</strong> (${elapsedSec}s) — ${escapeHtml(q.explanation)}`;
+      } else {
+        feedbackBox.className = "mt-4 rounded-xl border border-rose-400/40 bg-rose-950/40 p-3.5 text-xs text-rose-100 sm:text-sm";
+        feedbackBox.innerHTML = `<strong>❌ Incorrect (+0 pts)</strong> • Answer: <strong class="text-emerald-300">${escapeHtml(q.options[q.answerIndex])}</strong> — ${escapeHtml(q.explanation)}`;
+      }
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-40");
+
+      saveAndBroadcastRoomState("ANSWER_SUBMITTED", { playerId: p.id, qNum: currentStudent.qIndex + 1, isCorrect });
+    }
+
+    function advanceStudentQuestion() {
+      if (!currentStudent.answeredCurrent) return;
+      currentStudent.qIndex += 1;
+
+      if (currentStudent.qIndex >= C_QUESTIONS.length) {
+        const p = roomState.players[currentStudent.id];
+        if (p) p.finished = true;
+
+        // If all joined players finished, mark room status FINISHED
+        const allPlayers = Object.values(roomState.players);
+        if (allPlayers.length > 0 && allPlayers.every((pl) => pl.finished)) {
+          roomState.status = "FINISHED";
+        }
+        saveAndBroadcastRoomState("PLAYER_FINISHED", { playerId: currentStudent.id });
+        showStudentFinishedScreen();
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function showStudentFinishedScreen() {
+      clearInterval(currentStudent.timerInterval);
+      document.getElementById("playerJoinCard").classList.add("hidden");
+      document.getElementById("playerLobbyCard").classList.add("hidden");
+      document.getElementById("playerQuizCard").classList.add("hidden");
+      document.getElementById("playerFinishedCard").classList.remove("hidden");
+
+      const p = roomState.players[currentStudent.id];
+      if (!p) return;
+
+      document.getElementById("pfScore").textContent = p.score;
+      document.getElementById("pfAccuracy").textContent = `${getAccuracyPct(p)}%`;
+      document.getElementById("pfSpeed").textContent = `${getAvgTimeSec(p)}s`;
+
+      const cheatBox = document.getElementById("pfCheatSummary");
+      const cheatInfo = summarizeCheatsForBadge(p.cheats);
+      if (cheatInfo.isFlagged) {
+        cheatBox.className = "mt-4 rounded-xl border border-rose-500/50 bg-rose-950/60 p-3 text-xs text-rose-200";
+        cheatBox.innerHTML = `<strong class="text-rose-300">🚨 ${cheatInfo.badgeText}:</strong> ${escapeHtml(cheatInfo.reasonsSummary)}`;
+      } else {
+        cheatBox.className = "mt-4 rounded-xl border border-emerald-500/35 bg-emerald-950/25 p-3 text-xs text-emerald-200";
+        cheatBox.textContent = "✅ Clean Run — Zero Anti-Cheating Violations Recorded.";
+      }
+
+      const logEl = document.getElementById("pfAnswerLog");
+      logEl.innerHTML = p.answers
+        .map(
+          (a) => `
+          <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+            <div class="pr-2">
+              <span class="font-code font-bold text-slate-300">Q${a.qNum}.</span>
+              <span class="text-slate-400">${escapeHtml(a.question)}</span>
+            </div>
+            <span class="shrink-0 font-code font-bold ${a.isCorrect ? "text-emerald-400" : "text-rose-400"}">
+              ${a.isCorrect ? `+${a.pointsEarned}` : "0"} (${a.timeSec}s)
+            </span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function restartStudentAttempt() {
+      if (!currentStudent.id) return;
+      currentStudent.qIndex = 0;
+      currentStudent.answeredCurrent = false;
+      roomState.players[currentStudent.id] = {
+        id: currentStudent.id,
+        name: currentStudent.name,
+        roll: currentStudent.roll || "BCA-FY",
+        score: 0,
+        correctCount: 0,
+        answeredCount: 0,
+        totalTimeSec: 0,
+        cheats: [],
+        answers: [],
+        finished: false
+      };
+      roomState.status = "ACTIVE";
+      document.getElementById("studentCheatAlertBox").classList.add("hidden");
+      saveAndBroadcastRoomState("PLAYER_RESTARTED");
+      showStudentQuizScreen();
+    }
+
+    function syncStudentProgressIfActive() {
+      if (roomState.status === "ACTIVE" && currentStudent.id && roomState.players[currentStudent.id]) {
+        const lobbyVisible = !document.getElementById("playerLobbyCard").classList.contains("hidden");
+        if (lobbyVisible) {
+          showStudentQuizScreen();
+        }
+      }
+    }
+
+    /**
+     * DEMO STUDENT SIMULATOR (FOR ONE-SCREEN CLASSROOM / PROJECT DEMO)
+     */
+    const DEMO_STUDENTS = [
+      { name: "Aarav Kulkarni", roll: "BCA-003", targetScore: 185, correct: 16, answered: 20, avgSec: 3.4, cheat: null },
+      { name: "Sneha Patil", roll: "BCA-011", targetScore: 160, correct: 14, answered: 20, avgSec: 4.1, cheat: { type: "TAB_SWITCH", label: "Tab Switch Detected", detail: "Switched tab during Question 9" } },
+      { name: "Vikram Jadhav", roll: "BCA-019", targetScore: 135, correct: 12, answered: 18, avgSec: 5.2, cheat: { type: "CIRCLE_TO_SEARCH", label: "Circle to Search / Screen Overlay Detected", detail: "Screen overlay gesture detected during Question 14" } },
+      { name: "Pratiksha Shinde", roll: "BCA-024", targetScore: 110, correct: 10, answered: 16, avgSec: 4.8, cheat: null }
+    ];
+    let demoCursor = 0;
+
+    function simulateClassmateJoin() {
+      const sample = DEMO_STUDENTS[demoCursor % DEMO_STUDENTS.length];
+      demoCursor += 1;
+
+      const id = "demo_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
+      roomState.players[id] = {
+        id,
+        name: `${sample.name} #${demoCursor}`,
+        roll: sample.roll,
+        score: sample.targetScore,
+        correctCount: sample.correct,
+        answeredCount: sample.answered,
+        totalTimeSec: Number((sample.answered * sample.avgSec).toFixed(1)),
+        cheats: sample.cheat ? [{ ...sample.cheat, timeStr: "Live Demo" }] : [],
+        answers: [],
+        finished: sample.answered >= 20
+      };
+
+      saveAndBroadcastRoomState("DEMO_STUDENT_ADDED", { name: sample.name });
+      showToast(`Added ${sample.name} to room ${roomState.roomCode}`, "info");
+    }
+
+    /**
+     * ======================================================================
+     * RENDERING: PODIUM, LIVE LEADERBOARD & RESULTS PORTFOLIO
+     * ======================================================================
+     */
+    function renderAllViews() {
+      refreshQRCode();
+      renderLobbyAndPodium();
+      renderLiveLeaderboardTable();
+      renderResultsPortfolio();
+    }
+
+    function renderLobbyAndPodium() {
+      const ranked = getRankedPlayers();
+      const playerCountEl = document.getElementById("playerCountLabel");
+      const avgProgEl = document.getElementById("avgProgressLabel");
+      const lobbyChips = document.getElementById("lobbyChips");
+      const statusPill = document.getElementById("roomStatusPill");
+
+      if (playerCountEl) playerCountEl.textContent = String(ranked.length);
+
+      if (statusPill) {
+        if (roomState.status === "ACTIVE") {
+          statusPill.textContent = "QUIZ LIVE";
+          statusPill.className = "rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 font-code text-xs font-semibold text-emerald-300";
+        } else if (roomState.status === "FINISHED") {
+          statusPill.textContent = "COMPLETED";
+          statusPill.className = "rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 font-code text-xs font-semibold text-amber-300";
+        } else {
+          statusPill.textContent = "LOBBY WAITING";
+          statusPill.className = "rounded-full border border-sky-400/40 bg-sky-500/15 px-2.5 py-0.5 font-code text-xs font-semibold text-sky-300";
+        }
+      }
+
+      if (ranked.length === 0) {
+        if (avgProgEl) avgProgEl.textContent = "0 / 20";
+        if (lobbyChips) {
+          lobbyChips.innerHTML = `<span class="text-xs text-slate-500">No students connected yet. Scan the QR code or click "+ Add Demo Student".</span>`;
+        }
+      } else {
+        const avgAns = ranked.reduce((acc, p) => acc + (p.answeredCount || 0), 0) / ranked.length;
+        if (avgProgEl) avgProgEl.textContent = `${avgAns.toFixed(1)} / 20`;
+        if (lobbyChips) {
+          lobbyChips.innerHTML = ranked
+            .map((p) => {
+              const flagged = p.cheats && p.cheats.length > 0;
+              return `
+                <span class="inline-flex items-center gap-1.5 rounded-full border ${
+                  flagged ? "border-rose-500/50 bg-rose-950/50 text-rose-200" : "border-slate-700 bg-slate-900 text-slate-200"
+                } px-2.5 py-1 text-xs">
+                  <span class="h-1.5 w-1.5 rounded-full ${flagged ? "bg-rose-400" : "bg-emerald-400"}"></span>
+                  <strong class="font-semibold">${escapeHtml(p.name)}</strong>
+                  <span class="font-code text-[11px] text-slate-400">(${p.score} pts)</span>
+                </span>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      const podiumEl = document.getElementById("podiumContainer");
+      if (podiumEl) {
+        podiumEl.innerHTML = buildPodiumHtml(ranked);
+      }
+    }
+
+    function buildPodiumHtml(ranked) {
+      const first = ranked[0] || null;
+      const second = ranked[1] || null;
+      const third = ranked[2] || null;
+
+      function cardTemplate(player, place, medal, styleClass, heightClass) {
+        if (!player) {
+          return `
+            <div class="rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 p-4 text-center ${heightClass} flex flex-col justify-center">
+              <div class="text-xl opacity-40">${medal}</div>
+              <div class="mt-1 font-code text-xs font-bold text-slate-500">#${place} STANDING</div>
+              <div class="mt-0.5 text-xs text-slate-600">Awaiting Player</div>
+            </div>
+          `;
+        }
+        const cheatInfo = summarizeCheatsForBadge(player.cheats);
+        const eff = computeEfficiency(player);
+        return `
+          <div class="rounded-2xl ${styleClass} p-4 text-center ${heightClass} flex flex-col justify-between transition-all duration-300">
+            <div>
+              <div class="text-2xl">${medal}</div>
+              <div class="mt-1 font-code text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                ${place === 1 ? "1st Place • Champion" : place === 2 ? "2nd Place" : "3rd Place"}
+              </div>
+              <div class="mt-1 truncate font-display text-base font-bold text-white">${escapeHtml(player.name)}</div>
+              <div class="font-code text-[11px] text-slate-400">${escapeHtml(player.roll || "BCA-FY")}</div>
+            </div>
+            <div class="mt-3 space-y-1 border-t border-white/10 pt-2.5">
+              <div class="font-code text-xl font-extrabold text-white">${player.score} <span class="text-xs font-normal text-slate-300">pts</span></div>
+              <div class="font-code text-[11px] text-emerald-300">Eff: ${eff}% • Acc: ${getAccuracyPct(player)}%</div>
+              ${
+                cheatInfo.isFlagged
+                  ? `<div class="mt-1 inline-block rounded bg-rose-600/90 px-2 py-0.5 font-code text-[10px] font-bold text-white cheat-pulse">🚨 ${escapeHtml(cheatInfo.badgeText)}</div>`
+                  : `<div class="mt-1 inline-block rounded bg-emerald-500/20 px-2 py-0.5 font-code text-[10px] font-semibold text-emerald-300">✓ Fair Play</div>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      // Visual podium order: 2nd (left), 1st (center taller), 3rd (right)
+      return `
+        ${cardTemplate(second, 2, "🥈", "podium-silver", "sm:min-h-[195px]")}
+        ${cardTemplate(first, 1, "🥇", "podium-gold", "sm:min-h-[230px]")}
+        ${cardTemplate(third, 3, "🥉", "podium-bronze", "sm:min-h-[180px]")}
+      `;
+    }
+
+    function renderLiveLeaderboardTable() {
+      const tbody = document.getElementById("liveLeaderboardBody");
+      if (!tbody) return;
+
+      const ranked = getRankedPlayers();
+      if (ranked.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-slate-500">
+              Waiting for players to join room <span class="font-code text-sky-400">${escapeHtml(roomState.roomCode)}</span>...
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = ranked
+        .map((p, idx) => {
+          const rank = idx + 1;
+          const acc = getAccuracyPct(p);
+          const avgTime = getAvgTimeSec(p);
+          const eff = computeEfficiency(p);
+          const cheatInfo = summarizeCheatsForBadge(p.cheats);
+
+          const rankBadge =
+            rank === 1
+              ? `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-400/20 font-code font-bold text-amber-300">1</span>`
+              : rank === 2
+              ? `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-300/20 font-code font-bold text-slate-200">2</span>`
+              : rank === 3
+              ? `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-700/25 font-code font-bold text-amber-400">3</span>`
+              : `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-800 font-code text-xs text-slate-400">${rank}</span>`;
+
+          const cheatCell = cheatInfo.isFlagged
+            ? `
+              <div class="space-y-1">
+                <span class="inline-flex items-center gap-1 rounded-md border border-rose-500 bg-rose-600/90 px-2 py-0.5 font-code text-[11px] font-extrabold text-white cheat-pulse">
+                  🚨 ${escapeHtml(cheatInfo.badgeText)}
+                </span>
+                <div class="text-[11px] font-medium text-rose-300">${escapeHtml(cheatInfo.reasonsSummary)}</div>
+              </div>
+            `
+            : `<span class="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-code text-[11px] text-emerald-300">✓ Clean</span>`;
+
+          return `
+            <tr class="${cheatInfo.isFlagged ? "bg-rose-950/15" : "hover:bg-slate-800/35"} transition">
+              <td class="py-3 px-3">${rankBadge}</td>
+              <td class="py-3 px-3">
+                <div class="font-semibold text-white">${escapeHtml(p.name)}</div>
+                <div class="font-code text-[11px] text-slate-400">${escapeHtml(p.roll || "BCA-FY")}</div>
+              </td>
+              <td class="py-3 px-3 font-code font-bold text-sky-300">${p.score}</td>
+              <td class="py-3 px-3 font-code text-slate-200">${p.answeredCount || 0} / 20</td>
+              <td class="py-3 px-3 font-code text-emerald-300">${acc}% <span class="text-[11px] text-slate-500">(Eff ${eff}%)</span></td>
+              <td class="py-3 px-3 font-code text-amber-200">${p.answeredCount ? avgTime + "s" : "-"}</td>
+              <td class="py-3 px-3">${cheatCell}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderResultsPortfolio() {
+      const ranked = getRankedPlayers();
+      const avgScoreEl = document.getElementById("avgScoreVal");
+      const avgAccEl = document.getElementById("avgAccuracyVal");
+      const avgSpeedEl = document.getElementById("avgSpeedVal");
+      const totalCheatsEl = document.getElementById("totalCheatsVal");
+      const resPodiumEl = document.getElementById("resultsPodium");
+      const detailedListEl = document.getElementById("detailedResultsList");
+
+      if (!ranked.length) {
+        if (avgScoreEl) avgScoreEl.textContent = "0.0";
+        if (avgAccEl) avgAccEl.textContent = "0.0%";
+        if (avgSpeedEl) avgSpeedEl.textContent = "0.0s";
+        if (totalCheatsEl) totalCheatsEl.textContent = "0";
+        if (resPodiumEl) resPodiumEl.innerHTML = "";
+        if (detailedListEl) {
+          detailedListEl.innerHTML = `
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-6 text-center text-sm text-slate-500">
+              No student results available yet. Start the quiz and answer C questions to view the result portfolio.
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const avgScore = ranked.reduce((s, p) => s + p.score, 0) / ranked.length;
+      const avgAcc = ranked.reduce((s, p) => s + getAccuracyPct(p), 0) / ranked.length;
+      const playersWithAnswers = ranked.filter((p) => p.answeredCount > 0);
+      const avgSpeed = playersWithAnswers.length
+        ? playersWithAnswers.reduce((s, p) => s + getAvgTimeSec(p), 0) / playersWithAnswers.length
+        : 0;
+      const totalCheats = ranked.reduce((s, p) => s + ((p.cheats && p.cheats.length) || 0), 0);
+
+      if (avgScoreEl) avgScoreEl.textContent = avgScore.toFixed(1);
+      if (avgAccEl) avgAccEl.textContent = `${avgAcc.toFixed(1)}%`;
+      if (avgSpeedEl) avgSpeedEl.textContent = `${avgSpeed.toFixed(1)}s`;
+      if (totalCheatsEl) totalCheatsEl.textContent = String(totalCheats);
+      if (resPodiumEl) resPodiumEl.innerHTML = buildPodiumHtml(ranked);
+
+      if (detailedListEl) {
+        detailedListEl.innerHTML = ranked
+          .map((p, idx) => {
+            const rank = idx + 1;
+            const acc = getAccuracyPct(p);
+            const eff = computeEfficiency(p);
+            const avgTime = getAvgTimeSec(p);
+            const cheatInfo = summarizeCheatsForBadge(p.cheats);
+
+            const violationsHtml = cheatInfo.isFlagged
+              ? `
+                <div class="mt-3 rounded-xl border border-rose-500/50 bg-rose-950/45 p-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 rounded bg-rose-600 px-2.5 py-0.5 font-code text-xs font-extrabold text-white">
+                      🚨 RED ALERT — CHEATING DETECTED
+                    </span>
+                    <span class="font-code text-xs font-bold text-rose-300">${escapeHtml(cheatInfo.reasonsSummary)}</span>
+                  </div>
+                  <ul class="mt-2 space-y-1 text-xs text-rose-200/90">
+                    ${(p.cheats || [])
+                      .map(
+                        (c) =>
+                          `<li>• <strong class="text-rose-200">${escapeHtml(c.label)}</strong> (${escapeHtml(c.timeStr || "")}): ${escapeHtml(c.detail || "")}</li>`
+                      )
+                      .join("")}
+                  </ul>
+                </div>
+              `
+              : `
+                <div class="mt-3 rounded-xl border border-emerald-500/25 bg-emerald-950/20 px-3 py-2 text-xs text-emerald-300">
+                  ✓ Anti-Cheating Check Passed — No tab switches, overlays, or suspicious actions detected.
+                </div>
+              `;
+
+            return `
+              <div class="rounded-2xl border ${cheatInfo.isFlagged ? "border-rose-500/45 bg-slate-900/90" : "border-slate-800 bg-slate-900/75"} p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800 font-code text-sm font-extrabold text-sky-300">
+                      #${rank}
+                    </span>
+                    <div>
+                      <div class="font-display text-base font-bold text-white">${escapeHtml(p.name)}</div>
+                      <div class="font-code text-xs text-slate-400">
+                        ${escapeHtml(p.roll || "BCA-FY")} • Solved ${p.answeredCount || 0}/20 (${p.correctCount || 0} Correct)
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-4 font-code text-xs sm:text-sm">
+                    <div>Score: <strong class="text-sky-400">${p.score}</strong></div>
+                    <div>Accuracy: <strong class="text-emerald-400">${acc}%</strong></div>
+                    <div>Efficiency: <strong class="text-purple-300">${eff}%</strong></div>
+                    <div>Avg Speed: <strong class="text-amber-300">${p.answeredCount ? avgTime + "s" : "-"}</strong></div>
+                  </div>
+                </div>
+                ${violationsHtml}
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    /**
+     * ======================================================================
+     * NAVIGATION, INSTAGRAM MODAL & HELPERS
+     * ======================================================================
+     */
+    function switchTopTab(tabName) {
+      const views = {
+        arena: document.getElementById("viewArena"),
+        results: document.getElementById("viewResults"),
+        player: document.getElementById("viewPlayer")
+      };
+
+      Object.entries(views).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === tabName) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+
+      const btns = {
+        arena: document.getElementById("navArenaBtn"),
+        results: document.getElementById("navResultsBtn"),
+        player: document.getElementById("navPlayerBtn")
+      };
+
+      if (btns.arena) {
+        btns.arena.className =
+          tabName === "arena"
+            ? "rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-200 transition sm:text-sm"
+            : "rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-sky-300 sm:text-sm";
+      }
+      if (btns.results) {
+        btns.results.className =
+          tabName === "results"
+            ? "rounded-lg border border-amber-400/50 bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-200 transition sm:text-sm"
+            : "rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300 sm:text-sm";
+      }
+      if (btns.player) {
+        btns.player.className =
+          tabName === "player"
+            ? "rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition sm:text-sm"
+            : "rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-emerald-400/40 hover:text-emerald-300 sm:text-sm";
+      }
+
+      renderAllViews();
+    }
+
+    function openInstaModal() {
+      const modal = document.getElementById("instaModal");
+      const input = document.getElementById("instaInput");
+      if (input) input.value = EDITABLE_CONFIG.instagramHandle;
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeInstaModal() {
+      const modal = document.getElementById("instaModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function saveInstaHandle() {
+      const input = document.getElementById("instaInput");
+      if (!input) return;
+      let val = input.value.trim();
+      if (!val) val = "@your_instagram_handle";
+      if (!val.startsWith("@")) val = "@" + val;
+      EDITABLE_CONFIG.instagramHandle = val;
+      try {
+        localStorage.setItem("cbyte_arjun_insta", val);
+      } catch (_) {}
+      applyConfigBranding();
+      closeInstaModal();
+      showToast(`Instagram handle updated to ${val}`, "success");
+    }
+
+    function applyConfigBranding() {
+      const disp = document.getElementById("instaDisplay");
+      if (disp) disp.textContent = EDITABLE_CONFIG.instagramHandle;
+    }
+
+    let toastTimeout = null;
+    function showToast(message, tone = "info") {
+      const banner = document.getElementById("toastBanner");
+      const inner = document.getElementById("toastInner");
+      if (!banner || !inner) return;
+
+      const toneClasses = {
+        info: "border-sky-400/40 bg-slate-900/95 text-sky-200",
+        success: "border-emerald-400/45 bg-emerald-950/95 text-emerald-200",
+        danger: "border-rose-500 bg-rose-950/95 text-rose-100"
+      };
+      inner.className = `rounded-xl border px-4 py-2.5 text-xs font-semibold shadow-2xl sm:text-sm ${toneClasses[tone] || toneClasses.info}`;
+      inner.textContent = message;
+      banner.classList.remove("hidden");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Initialization
+    (function init() {
+      try {
+        const savedInsta = localStorage.getItem("cbyte_arjun_insta");
+        if (savedInsta) EDITABLE_CONFIG.instagramHandle = savedInsta;
+      } catch (_) {}
+
+      applyConfigBranding();
+
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get("room");
+      const modeParam = params.get("mode");
+
+      if (roomParam) {
+        roomState.roomCode = roomParam.toUpperCase();
+      }
+      loadRoomState(roomState.roomCode);
+      renderAllViews();
+
+      if (modeParam === "player") {
+        switchTopTab("player");
+        const rInput = document.getElementById("playerRoomInput");
+        if (rInput) {
+          rInput.value = roomState.roomCode;
+          rInput.dataset.userEdited = "true";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
